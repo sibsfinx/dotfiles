@@ -29,3 +29,19 @@ map("n", "<F5>", "<cmd>UndotreeToggle<cr>", { desc = "Undo tree" })
 map("n", "<F8>", function() Snacks.picker.lsp_symbols() end, { desc = "Symbols" })
 
 -- ,u / ,l are LazyVim groups (UI toggles, Lazy). Case the word with gUiw / guiw.
+
+-- :Cheat or ,ch opens NVIM.md (:Cheat! opens the plain-Vim VIM.md) in a read-only split.
+-- nvim/ is symlinked from the dotfiles repo, so the cheatsheets sit one level up.
+local repo = vim.fn.fnamemodify(vim.fn.resolve(vim.fn.stdpath("config")), ":h")
+vim.api.nvim_create_user_command("Cheat", function(opts)
+  local file = repo .. (opts.bang and "/VIM.md" or "/NVIM.md")
+  if vim.fn.filereadable(file) == 0 then
+    vim.notify("Cheatsheet not found: " .. file, vim.log.levels.ERROR)
+    return
+  end
+  vim.cmd("botright vsplit " .. vim.fn.fnameescape(file))
+  vim.bo.readonly = true
+  vim.bo.modifiable = false
+  vim.wo.spell = false
+end, { bang = true, desc = "Open the cheatsheet" })
+map("n", "<leader>ch", "<cmd>Cheat<cr>", { desc = "Cheatsheet" })

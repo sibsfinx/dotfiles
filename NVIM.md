@@ -1,12 +1,15 @@
 # Neovim (LazyVim) cheatsheet
 
-Config: [`nvim/`](nvim/). Install: `brew install neovim lazygit && make nvim`. Plain `vim` still uses the classic [`.vimrc`](.vimrc) ([VIM.md](VIM.md)).
+Config: [`nvim/`](nvim/). Install: `brew install neovim && make nvim` (it also installs lazygit and the tree-sitter CLI). Plain `vim` still uses the classic [`.vimrc`](.vimrc) ([VIM.md](VIM.md)).
+
+**Open this cheatsheet from Neovim: `:Cheat` or `,ch`. `:Cheat!` opens the Vim one.**
 
 **Leader is `,`, as in Vim.** Press `,` and wait: which-key shows every command. `,sk` searches all keymaps.
 
 ## Your old keys still work
 | Keys | Does |
 |---|---|
+| `,ch` | Open this cheatsheet (also `:Cheat`) |
 | `,,` | Toggle the file tree (neo-tree: `o` open, `s` vsplit, `i` split, `a` add, `d` delete, `r` rename) |
 | `Ctrl-\` | Reveal the current file in the tree |
 | `Ctrl-p` | Find files |

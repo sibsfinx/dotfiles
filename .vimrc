@@ -125,6 +125,9 @@ autocmd FileType html,css,scss,javascriptreact,typescriptreact,vue,svelte,astro 
 let g:buffergator_viewport_split_policy = "B"
 let g:buffergator_sort_regime = "mru"
 let NERDTreeIgnore = ['\.pyc$']
+" polyglot's TypeScript ftplugin forces a Tagbar definition that breaks Universal
+" Ctags ("Language typescript already defined"); use Tagbar's built-in one instead
+autocmd FileType typescript,typescriptreact silent! unlet g:tagbar_type_typescript
 
 " :Ack uses ripgrep or the silver searcher when installed
 if executable('rg')
@@ -181,6 +184,20 @@ cmap w!! w !sudo tee > /dev/null %
 vmap <leader>y :w! ~/.vbuf<CR>
 nmap <leader>y :.w! ~/.vbuf<CR>
 nmap <leader>p :r ~/.vbuf<CR>
+
+" :Cheat or ,ch  open the cheatsheet (VIM.md next to this .vimrc) in a read-only split
+let s:dotfiles = fnamemodify(resolve(expand('<sfile>:p')), ':h')
+function! s:Cheat() abort
+  let l:file = s:dotfiles . '/VIM.md'
+  if !filereadable(l:file)
+    echohl ErrorMsg | echo 'Cheatsheet not found: ' . l:file | echohl None
+    return
+  endif
+  execute 'botright vsplit' fnameescape(l:file)
+  setlocal readonly nomodifiable nospell
+endfunction
+command! Cheat call s:Cheat()
+nnoremap <silent> <leader>ch :Cheat<CR>
 
 if filereadable(expand("~/.vimrc.after"))
   source ~/.vimrc.after

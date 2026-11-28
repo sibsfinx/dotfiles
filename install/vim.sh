@@ -10,6 +10,12 @@ if [ -e "$HOME/.vimrc" ] && [ ! -L "$HOME/.vimrc" ]; then
 fi
 ln -sfn "$DOTFILES/.vimrc" "$HOME/.vimrc"
 
+# Tagbar (F8) needs Universal Ctags; macOS ships BSD ctags, which Tagbar rejects
+if ! ctags --version 2>/dev/null | grep -q "Universal Ctags"; then
+  if command -v brew >/dev/null; then brew install universal-ctags
+  else echo "install universal-ctags for Tagbar (F8)"; fi
+fi
+
 mkdir -p "$HOME/.vim/autoload"
 cp "$DOTFILES/vim/autoload/plug.vim" "$HOME/.vim/autoload/plug.vim"
 

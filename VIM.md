@@ -2,11 +2,14 @@
 
 Config: [`.vimrc`](.vimrc). Install: `make vim`. Plugins: vim-plug (`:PlugInstall`, `:PlugUpdate`, `:PlugClean`, `:PlugStatus`).
 
+**Open this cheatsheet from Vim: `:Cheat` or `,ch`.**
+
 **Leader is `,`.** `\` is not mapped as leader. `Ctrl-\` reveals the current file in NERDTree.
 
 ## Leader keys
 | Keys | Does |
 |---|---|
+| `,ch` | Open this cheatsheet (also `:Cheat`) |
 | `,,` | Toggle NERDTree (file tree) |
 | `,fef` | Re-indent the whole file |
 | `,tw` | Toggle line wrap |
@@ -28,7 +31,7 @@ Config: [`.vimrc`](.vimrc). Install: `make vim`. Plugins: vim-plug (`:PlugInstal
 | `F1` / `F2` | Paste from / copy to the macOS clipboard |
 | `F4` | Toggle paste mode |
 | `F5` | Undotree (undo history is kept across sessions in `~/.vim/undo`) |
-| `F8` | Tagbar (outline; needs `ctags`) |
+| `F8` | Tagbar (outline; needs Universal Ctags, which `make vim` installs) |
 | `:w!!` | Save with sudo |
 
 ## Plugins by purpose

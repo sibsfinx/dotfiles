@@ -19,7 +19,7 @@ Every leader group, so you know where to look:
 | `,q` | Quit and sessions | `,qs` restore session, `,ql` last session, `,qq` quit all |
 | `,s` | Search | `,sg` grep, `,sr` search and replace, `,st` TODOs, `,sk` keymaps, `,sh` help, `,su` undo tree |
 | `,u` | UI toggles | `,uw` wrap, `,us` spelling, `,ud` diagnostics, `,uz` zen, `,uC` colour scheme |
-| `,w` | Windows | `,wd` close, `,wm` zoom |
+| `,w` | Windows (splits) | `,wd` close, `,wm` zoom, `,-` `,\|` split; `Ctrl-h/j/k/l` move |
 | `,x` | Problem lists (Trouble) | `,xx` diagnostics, `,xt` TODOs |
 | `,<Tab>` | Tabs | `,<Tab><Tab>` new, `,<Tab>]` next, `,<Tab>d` close |
 | `,l` | Lazy | plugin manager |
@@ -101,6 +101,36 @@ Claude Code has the deepest integration: it runs in a split, sees your open file
 | `,gB` / `,gY` | Open the file on GitHub / copy its GitHub link |
 | `,gp` / `,gP` | List / search PRs (Octo: review, comment and approve in the editor; uses `gh` auth) |
 | `,gi` / `,gI` | List / search issues |
+
+## Splits, buffers, tabs and terminals
+| Keys | Does |
+|---|---|
+| `Ctrl-h/j/k/l` | Move between splits, **also from inside a terminal split** (Claude, Codex, OpenCode, Cursor, `Ctrl-/` shell) |
+| `Esc Esc` | In a terminal split: normal mode to scroll and copy. `i` goes back to typing |
+| `,ac` `,ax` `,ao` `,au`, `Ctrl-/` | Show / hide that agent or the shell terminal; it keeps running while hidden |
+| `,-` / `,\|` | Split below / right |
+| `,wd` | Close the split. `,wm` (or `,uZ`) zooms it to full screen and back |
+| `Ctrl-Up/Down/Left/Right` | Resize the split |
+| `Shift-h` / `Shift-l` (or `[b` `]b`) | Previous / next buffer (the tabs along the top) |
+| `,bd` / `,bo` | Close this buffer / all the others. `,bp` pins one |
+| `` ,` `` or `Ctrl-^` | Jump back to the previous file |
+| `,fb` | Pick an open buffer by name |
+| `,<Tab><Tab>`, `,<Tab>]` `,<Tab>[`, `,<Tab>d` | New tab, next / previous tab, close tab |
+| `Ctrl-o` / `Ctrl-i` | Jump back / forward through places you've been |
+| `,qs` / `,ql` | Bring back the files you had open last time (in this folder / anywhere) |
+
+## When you're stuck
+| Situation | Do |
+|---|---|
+| Something odd at the bottom, you don't know which mode you're in | `Esc` (twice is fine) |
+| A small window full of your old `:` commands opened | You hit `q:` by accident. `Ctrl-c` then `Esc`, or `:q` |
+| The status line shows `recording @x` | You hit `q` + a letter. Press `q` again to stop |
+| Stuck in a terminal split | `Ctrl-h` to leave it, or `,ac` / `,ax`… / `Ctrl-/` to hide it |
+| A pop-up or picker won't go away | `Esc`. `,un` dismisses notifications |
+| You want out without saving anything | `,qq` asks about unsaved files. `:qa!` throws them away |
+| Undid too much | `Ctrl-r` redoes, `F5` shows the whole undo tree |
+| Forgot a key | `,ch` (this sheet), press `,` and wait, `,sk` to search keys, `,?` for keys in this buffer, `,sh` for help |
+| Something is broken after an update | `,l` shows plugin errors. `:checkhealth` checks the setup. `make test-nvim` runs the config tests |
 
 ## Plugins: what each one does
 | Plugin | Does | Keys / commands |

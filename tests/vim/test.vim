@@ -47,6 +47,7 @@ function! s:TestMappings() abort
     call s:Check('normal map ' . l:lhs, stridx(l:rhs, l:want) >= 0, 'got "' . l:rhs . '"')
   endfor
   call s:Check('visual map ,as copies the selection for Claude', stridx(maparg(',as', 'x'), 'Claude') >= 0)
+  call s:Check('[b / ]b switch buffers (unimpaired)', maparg('[b', 'n') !=# '' && maparg(']b', 'n') !=# '')
   call s:Check('command map w!!', stridx(maparg('w!!', 'c'), 'sudo tee') >= 0)
   for l:cmd in ['NERDTreeToggle', 'CtrlP', 'Ack', 'TagbarToggle', 'UndotreeToggle', 'Git',
         \ 'Gdiffsplit', 'Tabularize', 'BuffergatorOpen', 'Cheat', 'Claude', 'Codex', 'OpenCode', 'Cursor', 'Dispatch']
@@ -110,6 +111,11 @@ function! s:TestClaude() abort
     execute 'normal' l:keys
     let l:term = filter(term_list(), 'bufname(v:val) ==# l:cmd')
     call s:Check(l:keys . ' opens ' . l:cmd . ' in a terminal split', len(l:term) == 1 && winnr('$') == 2)
+    if len(l:term) && l:cmd ==# 'claude'
+      " Ctrl-w h from inside the terminal split goes back to the file on the left
+      call feedkeys("\<C-w>h", 'xt')
+      call s:Check('Ctrl-w h leaves a terminal split', &buftype !=# 'terminal', &buftype)
+    endif
     if len(l:term) | call job_stop(term_getjob(l:term[0]), 'kill') | endif
     silent! only!
   endfor

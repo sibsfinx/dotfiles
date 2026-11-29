@@ -185,18 +185,26 @@ vmap <leader>y :w! ~/.vbuf<CR>
 nmap <leader>y :.w! ~/.vbuf<CR>
 nmap <leader>p :r ~/.vbuf<CR>
 
-" :Cheat or ,ch  open the cheatsheet (VIM.md next to this .vimrc) in a read-only split
+" :Cheat or ,ch  open the cheatsheet (VIM.md next to this .vimrc) rendered by glow
+"                in a split (scroll with j/k, q closes it). :Cheat! opens the raw Markdown.
 let s:dotfiles = fnamemodify(resolve(expand('<sfile>:p')), ':h')
-function! s:Cheat() abort
+function! s:Cheat(raw) abort
   let l:file = s:dotfiles . '/VIM.md'
   if !filereadable(l:file)
     echohl ErrorMsg | echo 'Cheatsheet not found: ' . l:file | echohl None
     return
   endif
+  if !a:raw && executable('glow') && has('terminal')
+    botright vnew
+    call term_start(['glow', '--pager', '--width', string(max([60, winwidth(0) - 4])), l:file],
+          \ {'curwin': 1, 'term_finish': 'close', 'term_kill': 'term', 'term_name': 'cheatsheet'})
+    return
+  endif
   execute 'botright vsplit' fnameescape(l:file)
-  setlocal readonly nomodifiable nospell
+  " without glow: hide the Markdown markup (**, `, links) instead
+  setlocal readonly nomodifiable nospell conceallevel=2 concealcursor=nc
 endfunction
-command! Cheat call s:Cheat()
+command! -bang Cheat call s:Cheat(<bang>0)
 nnoremap <silent> <leader>ch :Cheat<CR>
 
 if filereadable(expand("~/.vimrc.after"))

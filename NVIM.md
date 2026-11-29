@@ -2,7 +2,7 @@
 
 Config: [`nvim/`](nvim/). Install: `brew install neovim && make nvim` (it also installs lazygit and the tree-sitter CLI). Plain `vim` still uses the classic [`.vimrc`](.vimrc) ([VIM.md](VIM.md)).
 
-**Open this cheatsheet from Neovim: `:Cheat` or `,ch`. `:Cheat!` opens the Vim one.**
+**Open this cheatsheet from Neovim: `:Cheat` or `,ch` (Markdown renders in place). `:Cheat!` opens the Vim one. In any Markdown file, `,cp` opens a live preview in the browser.**
 
 **Leader is `,`, as in Vim.** Press `,` and wait: which-key shows every command. `,sk` searches all keymaps.
 

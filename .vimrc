@@ -122,6 +122,17 @@ let g:vim_markdown_frontmatter = 1
 let g:user_emmet_install_global = 0
 let g:user_emmet_settings = {'javascript': {'extends': 'jsx'}, 'typescript': {'extends': 'tsx'}}
 autocmd FileType html,css,scss,javascriptreact,typescriptreact,vue,svelte,astro EmmetInstall
+" Tab completion (supertab): the language's own completion first (omnifunc, or the
+" syntax keywords when the filetype has none, so `fun<Tab>` gives `function` even in an
+" empty file), then words from open buffers
+let g:omni_syntax_ignorecase = 0
+let g:SuperTabDefaultCompletionType = 'context'
+let g:SuperTabContextDefaultCompletionType = '<c-x><c-u>'
+augroup sibsfinx_completion
+  autocmd!
+  autocmd FileType * if &omnifunc ==# '' | setlocal omnifunc=syntaxcomplete#Complete | endif
+  autocmd FileType * call SuperTabChain(&omnifunc, '<c-p>')
+augroup END
 let g:buffergator_viewport_split_policy = "B"
 let g:buffergator_sort_regime = "mru"
 let NERDTreeIgnore = ['\.pyc$']
@@ -206,6 +217,42 @@ function! s:Cheat(raw) abort
 endfunction
 command! -bang Cheat call s:Cheat(<bang>0)
 nnoremap <silent> <leader>ch :Cheat<CR>
+
+" AI coding agents, each in a terminal split on the right (same keys as nvim):
+"   ,ac Claude Code   ,ax Codex   ,ao OpenCode   ,au Cursor agent
+"   ,as (visual) copy the selection with its file and line numbers, then open Claude;
+"       paste it into the prompt with Cmd-v
+function! s:Agent(cmd) abort
+  if !executable(a:cmd)
+    echohl ErrorMsg | echo a:cmd . ' not found on PATH' | echohl None
+    return
+  endif
+  let l:buf = filter(term_list(), 'bufname(v:val) ==# a:cmd')
+  if len(l:buf)
+    let l:win = bufwinnr(l:buf[0])
+    if l:win > 0 | execute l:win . 'wincmd w' | else | execute 'botright vertical sbuffer' l:buf[0] | endif
+    return
+  endif
+  botright vnew
+  call term_start([a:cmd], {'curwin': 1, 'term_finish': 'close', 'term_name': a:cmd})
+endfunction
+function! s:Claude() abort
+  call s:Agent('claude')
+endfunction
+command! Claude call s:Agent('claude')
+command! Codex call s:Agent('codex')
+command! OpenCode call s:Agent('opencode')
+command! Cursor call s:Agent('cursor-agent')
+nnoremap <silent> <leader>ac :Claude<CR>
+nnoremap <silent> <leader>ax :Codex<CR>
+nnoremap <silent> <leader>ao :OpenCode<CR>
+nnoremap <silent> <leader>au :Cursor<CR>
+function! s:ClaudeSend() range abort
+  let l:text = expand('%') . ':' . a:firstline . '-' . a:lastline . "\n" . join(getline(a:firstline, a:lastline), "\n")
+  if has('clipboard') | let @+ = l:text | else | call system('pbcopy', l:text) | endif
+  call s:Claude()
+endfunction
+xnoremap <silent> <leader>as :call <SID>ClaudeSend()<CR>
 
 if filereadable(expand("~/.vimrc.after"))
   source ~/.vimrc.after

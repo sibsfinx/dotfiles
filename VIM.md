@@ -10,6 +10,7 @@ Config: [`.vimrc`](.vimrc). Install: `make vim`. Plugins: vim-plug (`:PlugInstal
 | Keys | Does |
 |---|---|
 | `,ch` | Open this cheatsheet (also `:Cheat`) |
+| `,ac` `,ax` `,ao` `,au` | **AI:** open Claude Code / Codex / OpenCode / Cursor agent in a split (also `:Claude`, `:Codex`, `:OpenCode`, `:Cursor`). `,as` on a selection copies it for Claude |
 | `,,` | Toggle NERDTree (file tree) |
 | `,fef` | Re-indent the whole file |
 | `,tw` | Toggle line wrap |
@@ -34,25 +35,37 @@ Config: [`.vimrc`](.vimrc). Install: `make vim`. Plugins: vim-plug (`:PlugInstal
 | `F8` | Tagbar (outline; needs Universal Ctags, which `make vim` installs) |
 | `:w!!` | Save with sudo |
 
-## Plugins by purpose
-- **Files and navigation:** NERDTree (`,,`), CtrlP (`Ctrl-p`), ack.vim (`:Ack pattern`, uses rg or ag), buffergator (`,b`), tagbar (`F8`).
-- **Git:** fugitive. `:Git` gives status, where `s`/`u` stage and unstage, `cc` commits and `=` shows the diff. Also `:Git blame`, `:Gdiffsplit` and `:Git push`.
-- **Editing:**
-  - surround: `cs"'` changes `"` to `'`, `ds(` deletes the parens, `ysiw]` wraps a word in `[]`.
-  - commentary: `gcc` comments a line, `gc` + motion comments a range.
-  - repeat makes `.` work with surround and commentary.
-  - unimpaired: `[b`/`]b` for buffers, `[q`/`]q` for quickfix, `[<Space>` adds a blank line.
-  - endwise adds `end` automatically.
-  - tabular: `:Tab /=` aligns on `=`.
-  - supertab: Tab completion.
-- **Project / Rails:**
-  - projectionist and rails: `:A` goes to the alternate file, `:R` to the related one, `:Emodel user` opens a model.
-  - dispatch: `:Make` / `:Dispatch rspec` run builds and tests in the background.
-  - bundler: `:Bundle`.
-- **Undo:** undotree (`F5`).
-- **Look:** airline statusline (it shows mode, branch and `[N]trailing`), jellybeans colors.
-- **Languages:** vim-polyglot (syntax and indent for about 100 languages, including TS/TSX, MDX, YAML and TOML), emmet for markup in JSX/TSX/HTML, editorconfig, sleuth (detects indent style), sensible defaults.
-- **Formats:** TS/JS/JSON/YAML/Markdown/HTML/CSS use 2-space indent. Markdown and MDX get soft wrap and spell check, and frontmatter is highlighted (SKILL.md, docs).
+## Plugins: what each one does
+| Plugin | Does | Keys / commands |
+|---|---|---|
+| **AI agents** | Open `claude`, `codex`, `opencode` or `cursor-agent` in a terminal split on the right; the same key jumps back to it. `,as` on a selection copies it with its file and line numbers, so you can paste it into Claude. nvim has the deeper integration (diffs, sends files) | `,ac` `,ax` `,ao` `,au`, `,as` (visual) |
+| vim-plug | Plugin manager | `:PlugInstall`, `:PlugUpdate`, `:PlugClean` |
+| NERDTree | File tree | `,,`, `Ctrl-\` |
+| CtrlP | Fuzzy finder for files, buffers, recent files | `Ctrl-p`, then `Ctrl-f`/`Ctrl-b` to switch mode |
+| ack.vim | Project search with rg | `:Ack pattern`, then `]q` `[q` |
+| buffergator | Buffer list | `,b` / `,B` |
+| tagbar | Outline of functions and classes (Universal Ctags) | `F8` |
+| undotree | Undo history tree | `F5` |
+| fugitive | Git: `:Git` status (`s`/`u` stage/unstage, `cc` commit, `=` diff) | `:Git`, `:Git blame`, `:Gdiffsplit`, `:Git push` |
+| surround | Change, delete or add quotes and brackets | `cs"'`, `ds(`, `ysiw]` |
+| commentary | Comment lines | `gcc`, `gc` + motion |
+| repeat | Makes `.` repeat surround and commentary | `.` |
+| unimpaired | Bracket pairs | `[b` `]b` buffers, `[q` `]q` quickfix, `[<Space>` blank line |
+| endwise | Adds `end` after `def`, `if`, `do` | |
+| tabular | Align text | `:Tab /=` |
+| supertab | Tab completion: the language's keywords (`fun` → `func`/`function`), then words from open buffers | `Tab`, again to cycle |
+| emmet-vim | HTML/JSX abbreviations | `,e`, or `Ctrl-y ,` in insert mode |
+| editorconfig | Follows `.editorconfig` | |
+| sleuth | Detects indent style per file | |
+| sensible | Sensible defaults | |
+| projectionist + rails | Jump between related files | `:A`, `:R`, `:Emodel user` |
+| dispatch | Run builds and tests in the background | `:Make`, `:Dispatch rspec` |
+| bundler | Bundler commands | `:Bundle` |
+| airline | Status line (mode, branch, `[N]trailing`) | |
+| jellybeans | Colour scheme | |
+| vim-polyglot | Syntax and indent for about 100 languages, including TS/TSX, MDX, YAML and TOML | |
+
+Formats: TS/JS/JSON/YAML/Markdown/HTML/CSS use 2-space indent. Markdown and MDX get soft wrap and spell check, and frontmatter is highlighted (SKILL.md, docs).
 
 ## Defaults worth knowing
 - Line numbers and cursorline are on. Wrap is off.
@@ -70,3 +83,6 @@ Config: [`.vimrc`](.vimrc). Install: `make vim`. Plugins: vim-plug (`:PlugInstal
 - **Resolve a conflict:** `,fc` jumps to the next marker, `:Gdiffsplit!` opens a 3-way diff.
 - **Undo something from yesterday:** `F5`, then pick a state in the tree.
 - **Personal overrides:** put them in `~/.vimrc.after`, which isn't tracked.
+
+## Tests
+`make test-vim` (or `make test` for both editors) starts the editor against this config in a throwaway home under `tests/.home`, checks that plugins load, the keys above, `:Cheat`, Tagbar, Tab completion and save behaviour, and prints ok/FAIL per check. Add a check to `tests/vim/test.vim` when you add a key or plugin.

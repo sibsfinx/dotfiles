@@ -43,5 +43,6 @@ vim.api.nvim_create_user_command("Cheat", function(opts)
   vim.bo.readonly = true
   vim.bo.modifiable = false
   vim.wo.spell = false
+  vim.diagnostic.enable(false, { bufnr = 0 }) -- no markdownlint noise in the cheatsheet
 end, { bang = true, desc = "Open the cheatsheet" })
 map("n", "<leader>ch", "<cmd>Cheat<cr>", { desc = "Cheatsheet" })

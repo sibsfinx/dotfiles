@@ -218,25 +218,35 @@ endfunction
 command! -bang Cheat call s:Cheat(<bang>0)
 nnoremap <silent> <leader>ch :Cheat<CR>
 
-" AI: ,ac  Claude Code in a terminal split on the right (same key as nvim)
-"     ,as  (visual) copy the selection with its file and line numbers, then open Claude;
-"          paste it into the prompt with Cmd-v
-function! s:Claude() abort
-  if !executable('claude')
-    echohl ErrorMsg | echo 'claude CLI not found (npm i -g @anthropic-ai/claude-code)' | echohl None
+" AI coding agents, each in a terminal split on the right (same keys as nvim):
+"   ,ac Claude Code   ,ax Codex   ,ao OpenCode   ,au Cursor agent
+"   ,as (visual) copy the selection with its file and line numbers, then open Claude;
+"       paste it into the prompt with Cmd-v
+function! s:Agent(cmd) abort
+  if !executable(a:cmd)
+    echohl ErrorMsg | echo a:cmd . ' not found on PATH' | echohl None
     return
   endif
-  let l:buf = filter(term_list(), 'bufname(v:val) ==# "claude"')
+  let l:buf = filter(term_list(), 'bufname(v:val) ==# a:cmd')
   if len(l:buf)
     let l:win = bufwinnr(l:buf[0])
     if l:win > 0 | execute l:win . 'wincmd w' | else | execute 'botright vertical sbuffer' l:buf[0] | endif
     return
   endif
   botright vnew
-  call term_start(['claude'], {'curwin': 1, 'term_finish': 'close', 'term_name': 'claude'})
+  call term_start([a:cmd], {'curwin': 1, 'term_finish': 'close', 'term_name': a:cmd})
 endfunction
-command! Claude call s:Claude()
+function! s:Claude() abort
+  call s:Agent('claude')
+endfunction
+command! Claude call s:Agent('claude')
+command! Codex call s:Agent('codex')
+command! OpenCode call s:Agent('opencode')
+command! Cursor call s:Agent('cursor-agent')
 nnoremap <silent> <leader>ac :Claude<CR>
+nnoremap <silent> <leader>ax :Codex<CR>
+nnoremap <silent> <leader>ao :OpenCode<CR>
+nnoremap <silent> <leader>au :Cursor<CR>
 function! s:ClaudeSend() range abort
   let l:text = expand('%') . ':' . a:firstline . '-' . a:lastline . "\n" . join(getline(a:firstline, a:lastline), "\n")
   if has('clipboard') | let @+ = l:text | else | call system('pbcopy', l:text) | endif

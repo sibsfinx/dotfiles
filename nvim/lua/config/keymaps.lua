@@ -46,3 +46,18 @@ vim.api.nvim_create_user_command("Cheat", function(opts)
   vim.diagnostic.enable(false, { bufnr = 0 }) -- no markdownlint noise in the cheatsheet
 end, { bang = true, desc = "Open the cheatsheet" })
 map("n", "<leader>ch", "<cmd>Cheat<cr>", { desc = "Cheatsheet" })
+
+-- Other AI coding agents in a terminal split on the right (Claude Code is ,ac via claudecode.nvim)
+local agents = { { "<leader>ax", "codex", "Codex" }, { "<leader>ao", "opencode", "OpenCode" }, { "<leader>au", "cursor-agent", "Cursor" } }
+for _, a in ipairs(agents) do
+  local key, cmd, name = a[1], a[2], a[3]
+  local function open()
+    if vim.fn.executable(cmd) == 0 then
+      vim.notify(cmd .. " not found on PATH", vim.log.levels.ERROR)
+      return
+    end
+    Snacks.terminal.toggle(cmd, { win = { position = "right", width = 0.4 } })
+  end
+  vim.api.nvim_create_user_command(name, open, { desc = "Toggle " .. name })
+  map("n", key, open, { desc = "Toggle " .. name })
+end

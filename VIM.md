@@ -10,7 +10,7 @@ Config: [`.vimrc`](.vimrc). Install: `make vim`. Plugins: vim-plug (`:PlugInstal
 | Keys | Does |
 |---|---|
 | `,ch` | Open this cheatsheet (also `:Cheat`) |
-| `,ac` | **AI: open Claude Code** in a split (also `:Claude`). `,as` on a selection copies it for Claude |
+| `,ac` `,ax` `,ao` `,au` | **AI:** open Claude Code / Codex / OpenCode / Cursor agent in a split (also `:Claude`, `:Codex`, `:OpenCode`, `:Cursor`). `,as` on a selection copies it for Claude |
 | `,,` | Toggle NERDTree (file tree) |
 | `,fef` | Re-indent the whole file |
 | `,tw` | Toggle line wrap |
@@ -38,7 +38,7 @@ Config: [`.vimrc`](.vimrc). Install: `make vim`. Plugins: vim-plug (`:PlugInstal
 ## Plugins: what each one does
 | Plugin | Does | Keys / commands |
 |---|---|---|
-| **AI: Claude Code** | Opens the `claude` CLI in a terminal split on the right. `,as` on a selection copies it with its file and line numbers, so you can paste it into Claude. nvim has the deeper integration (diffs, sends files) | `,ac` / `:Claude`, `,as` (visual) |
+| **AI agents** | Open `claude`, `codex`, `opencode` or `cursor-agent` in a terminal split on the right; the same key jumps back to it. `,as` on a selection copies it with its file and line numbers, so you can paste it into Claude. nvim has the deeper integration (diffs, sends files) | `,ac` `,ax` `,ao` `,au`, `,as` (visual) |
 | vim-plug | Plugin manager | `:PlugInstall`, `:PlugUpdate`, `:PlugClean` |
 | NERDTree | File tree | `,,`, `Ctrl-\` |
 | CtrlP | Fuzzy finder for files, buffers, recent files | `Ctrl-p`, then `Ctrl-f`/`Ctrl-b` to switch mode |

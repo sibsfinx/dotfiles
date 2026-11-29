@@ -64,7 +64,7 @@ function tests.mappings()
     ["//"] = "nohlsearch", [",hl"] = "hlsearch", [",tw"] = "invwrap", [",fc"] = "[<=>]{7}",
     [",y"] = ".vbuf", [",p"] = ".vbuf", ["<F5>"] = "UndotreeToggle", ["<F8>"] = "Symbols",
     [",ch"] = "Cheat", [",gg"] = "Lazygit", [",cf"] = "Format", [",ff"] = "Find Files", [",/"] = "Grep",
-    [",l"] = "Lazy", [",ac"] = "Claude", [",sr"] = "Search and Replace", [",st"] = "Todo",
+    [",l"] = "Lazy", [",ac"] = "Claude", [",ax"] = "Codex", [",ao"] = "OpenCode", [",au"] = "Cursor", [",sr"] = "Search and Replace", [",st"] = "Todo",
   }
   for lhs, want in pairs(expect) do
     local m = vim.fn.maparg(lhs, "n", false, true)
@@ -72,7 +72,7 @@ function tests.mappings()
     check("normal map " .. lhs, text:find(want, 1, true) ~= nil, 'got "' .. text .. '"')
   end
   check("tpope surround (ys)", vim.fn.maparg("ys", "n") ~= "")
-  for _, cmd in ipairs({ "Neotree", "UndotreeToggle", "Git", "GBrowse", "DiffviewOpen", "Mason", "Octo", "Cheat" }) do
+  for _, cmd in ipairs({ "Neotree", "UndotreeToggle", "Git", "GBrowse", "DiffviewOpen", "Mason", "Octo", "Cheat", "Codex", "OpenCode", "Cursor" }) do
     check(":" .. cmd .. " exists", vim.fn.exists(":" .. cmd) == 2)
   end
 end
@@ -111,6 +111,26 @@ function tests.windows()
   feed("<C-h>")
   check("Ctrl-l / Ctrl-h move between splits", right ~= start and vim.fn.winnr() == start,
     "wins " .. table.concat(win_filetypes(), ",") .. " start " .. start .. " right " .. right .. " now " .. vim.fn.winnr())
+end
+
+function tests.agents()
+  for _, a in ipairs({ { ",ax", "codex" }, { ",ao", "opencode" }, { ",au", "cursor-agent" } }) do
+    if vim.fn.executable(a[2]) == 0 then
+      check(a[2] .. " on PATH (skipping " .. a[1] .. ")", false)
+    else
+      vim.fn.maparg(a[1], "n", false, true).callback()
+      vim.wait(3000, function() return has_ft("snacks_terminal") end)
+      local job
+      for _, w in ipairs(vim.api.nvim_list_wins()) do
+        local b = vim.api.nvim_win_get_buf(w)
+        if vim.bo[b].filetype == "snacks_terminal" then job = vim.b[b].terminal_job_id end
+      end
+      check(a[1] .. " opens " .. a[2] .. " in a terminal split", job ~= nil, table.concat(win_filetypes(), ","))
+      if job then vim.fn.jobstop(job) end
+      vim.wait(500)
+      reset()
+    end
+  end
 end
 
 function tests.cheat()
@@ -203,7 +223,7 @@ local function main()
   if started then return end
   started = true
   vim.defer_fn(function()
-    for _, name in ipairs({ "startup", "mappings", "tools", "typescript", "windows", "cheat", "saving" }) do
+    for _, name in ipairs({ "startup", "mappings", "tools", "typescript", "windows", "agents", "cheat", "saving" }) do
       run(name, tests[name])
     end
     vim.fn.writefile(results, vim.env.TEST_RESULTS)

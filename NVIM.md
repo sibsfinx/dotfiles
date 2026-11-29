@@ -11,7 +11,7 @@ Every leader group, so you know where to look:
 
 | Prefix | Group | Examples |
 |---|---|---|
-| `,a` | **AI: Claude Code** | `,ac` open Claude, `,as` send selection |
+| `,a` | **AI agents** | `,ac` Claude Code, `,ax` Codex, `,ao` OpenCode, `,au` Cursor, `,as` send selection to Claude |
 | `,b` | Buffers | `,bd` close, `,bo` close others, `,bp` pin, `[b` `]b` prev/next |
 | `,c` | Code | `,ca` action, `,cr` rename, `,cf` format, `,cs` symbols, `,cm` Mason, `,cp` Markdown preview |
 | `,f` | Files | `,ff` find, `,fr` recent, `,fb` buffers, `,fn` new file, `,ft` terminal, `,fp` projects |
@@ -45,8 +45,8 @@ Every leader group, so you know where to look:
 
 Changed: `,u`/`,l` are now LazyVim menus (UI toggles, Lazy). Use `gUiw` / `guiw` to change a word's case. The system clipboard is the default register, so F1/F2 are gone. `,fef` became `,cf` (format with prettier/eslint/shfmt).
 
-## AI: Claude Code (`,a`)
-Needs the `claude` CLI on your PATH. It runs in a split and edits your open files, showing each change as a diff.
+## AI (`,a`)
+Claude Code has the deepest integration: it runs in a split, sees your open files and selection, and shows each change as a diff. Codex, OpenCode and the Cursor agent open as their own CLI in a terminal split on the right; press the same key again to hide or show it (the session keeps running).
 
 | Keys | Does |
 |---|---|
@@ -57,6 +57,9 @@ Needs the `claude` CLI on your PATH. It runs in a split and edits your open file
 | `,as` in the file tree | Add the file under the cursor |
 | `,aa` / `,ad` | Accept / deny a diff Claude proposes |
 | `,ar` / `,aC` | Resume a past session / continue the last one |
+| `,ax` / `:Codex` | Toggle Codex (`codex`) |
+| `,ao` / `:OpenCode` | Toggle OpenCode (`opencode`) |
+| `,au` / `:Cursor` | Toggle the Cursor agent (`cursor-agent`) |
 
 ## Code (LSP: TS, JSON, YAML, Ansible, Docker, Markdown, Bash, TOML, Lua)
 | Keys | Does |
@@ -104,7 +107,8 @@ Needs the `claude` CLI on your PATH. It runs in a split and edits your open file
 |---|---|---|
 | **LazyVim** | The base distribution: sensible options, keymaps and the plugins below | `,l` |
 | lazy.nvim | Plugin manager; versions pinned in `nvim/lazy-lock.json` | `,l`, `:Lazy` |
-| **claudecode.nvim** | Claude Code inside nvim | `,a…` |
+| **claudecode.nvim** | Claude Code inside nvim | `,ac`, `,as`, `,aa`… |
+| (config) | Codex, OpenCode, Cursor agent in a terminal split (snacks terminal) | `,ax`, `,ao`, `,au` |
 | snacks.nvim | File and grep pickers, terminal, notifications, zen mode, dashboard | `,f…`, `,s…`, `Ctrl-/`, `,uz` |
 | neo-tree.nvim | File tree | `,,`, `Ctrl-\`, `,e` |
 | which-key.nvim | Pop-up list of keys after `,` | press `,` and wait |

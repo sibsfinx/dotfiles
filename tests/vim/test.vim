@@ -40,7 +40,7 @@ function! s:TestMappings() abort
         \ '<F4>': 'invpaste', '<F5>': 'UndotreeToggle', '<F8>': 'TagbarToggle',
         \ '<F1>': 'pbpaste', '<F2>': 'pbcopy', '//': 'nohlsearch', ',hl': 'hlsearch',
         \ ',fef': 'gg=G', ',tw': 'invwrap', ',fc': '[<=>]{7}', ',u': 'viwU', ',l': 'viwu',
-        \ ',e': 'emmet-expand-abbr', ',y': '.vbuf', ',p': '.vbuf', ',ch': 'Cheat', ',ac': 'Claude',
+        \ ',e': 'emmet-expand-abbr', ',y': '.vbuf', ',p': '.vbuf', ',ch': 'Cheat', ',ac': 'Claude', ',ax': 'Codex', ',ao': 'OpenCode', ',au': 'Cursor',
         \ }
   for [l:lhs, l:want] in items(l:expect)
     let l:rhs = maparg(l:lhs, 'n')
@@ -49,7 +49,7 @@ function! s:TestMappings() abort
   call s:Check('visual map ,as copies the selection for Claude', stridx(maparg(',as', 'x'), 'Claude') >= 0)
   call s:Check('command map w!!', stridx(maparg('w!!', 'c'), 'sudo tee') >= 0)
   for l:cmd in ['NERDTreeToggle', 'CtrlP', 'Ack', 'TagbarToggle', 'UndotreeToggle', 'Git',
-        \ 'Gdiffsplit', 'Tabularize', 'BuffergatorOpen', 'Cheat', 'Claude', 'Dispatch']
+        \ 'Gdiffsplit', 'Tabularize', 'BuffergatorOpen', 'Cheat', 'Claude', 'Codex', 'OpenCode', 'Cursor', 'Dispatch']
     call s:Check(':' . l:cmd . ' exists', exists(':' . l:cmd) == 2)
   endfor
 endfunction
@@ -102,14 +102,17 @@ endfunction
 
 " ------------------------------------------------------------------ AI
 function! s:TestClaude() abort
-  if !executable('claude')
-    call s:Check('claude CLI on PATH (skipping ,ac)', 0)
-    return
-  endif
-  normal ,ac
-  let l:term = filter(term_list(), 'bufname(v:val) ==# "claude"')
-  call s:Check(',ac opens Claude Code in a terminal split', len(l:term) == 1 && winnr('$') == 2)
-  if len(l:term) | call job_stop(term_getjob(l:term[0]), 'kill') | endif
+  for [l:keys, l:cmd] in [[',ac', 'claude'], [',ax', 'codex'], [',ao', 'opencode'], [',au', 'cursor-agent']]
+    if !executable(l:cmd)
+      call s:Check(l:cmd . ' on PATH (skipping ' . l:keys . ')', 0)
+      continue
+    endif
+    execute 'normal' l:keys
+    let l:term = filter(term_list(), 'bufname(v:val) ==# l:cmd')
+    call s:Check(l:keys . ' opens ' . l:cmd . ' in a terminal split', len(l:term) == 1 && winnr('$') == 2)
+    if len(l:term) | call job_stop(term_getjob(l:term[0]), 'kill') | endif
+    silent! only!
+  endfor
 endfunction
 
 " ------------------------------------------------------------------ Tagbar (F8)

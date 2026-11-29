@@ -64,7 +64,8 @@ function tests.mappings()
     ["//"] = "nohlsearch", [",hl"] = "hlsearch", [",tw"] = "invwrap", [",fc"] = "[<=>]{7}",
     [",y"] = ".vbuf", [",p"] = ".vbuf", ["<F5>"] = "UndotreeToggle", ["<F8>"] = "Symbols",
     [",ch"] = "Cheat", [",gg"] = "Lazygit", [",cf"] = "Format", [",ff"] = "Find Files", [",/"] = "Grep",
-    [",l"] = "Lazy", [",ac"] = "Claude", [",ax"] = "Codex", [",ao"] = "OpenCode", [",au"] = "Cursor", [",sr"] = "Search and Replace", [",st"] = "Todo",
+    [",l"] = "Lazy", [",ac"] = "Claude", ["<S-H>"] = "Prev Buffer", ["<S-L>"] = "Next Buffer", [",-"] = "Split Window Below",
+    [",|"] = "Split Window Right", [",wd"] = "Delete Window", [",ax"] = "Codex", [",ao"] = "OpenCode", [",au"] = "Cursor", [",sr"] = "Search and Replace", [",st"] = "Todo",
   }
   for lhs, want in pairs(expect) do
     local m = vim.fn.maparg(lhs, "n", false, true)
@@ -126,6 +127,10 @@ function tests.agents()
         if vim.bo[b].filetype == "snacks_terminal" then job = vim.b[b].terminal_job_id end
       end
       check(a[1] .. " opens " .. a[2] .. " in a terminal split", job ~= nil, table.concat(win_filetypes(), ","))
+      local nav = {}
+      for _, mp in ipairs(vim.api.nvim_buf_get_keymap(0, "t")) do nav[mp.lhs] = mp.desc end
+      check("Ctrl-h/j/k/l move out of the " .. a[2] .. " terminal", (nav["<C-H>"] or ""):find("Left") and (nav["<C-L>"] or ""):find("Right"),
+        vim.inspect(nav))
       if job then vim.fn.jobstop(job) end
       vim.wait(500)
       reset()

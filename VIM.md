@@ -35,6 +35,36 @@ Config: [`.vimrc`](.vimrc). Install: `make vim`. Plugins: vim-plug (`:PlugInstal
 | `F8` | Tagbar (outline; needs Universal Ctags, which `make vim` installs) |
 | `:w!!` | Save with sudo |
 
+## Splits, buffers, tabs and terminals
+| Keys | Does |
+|---|---|
+| `Ctrl-h/j/k/l` | Move between splits (from a file window) |
+| `Ctrl-w h/j/k/l` | Move between splits, **also from inside a terminal split** (Claude, Codex…), where plain `Ctrl-h` is backspace |
+| `Ctrl-w N` | In a terminal split: switch to normal mode to scroll and copy its output. `i` goes back to typing |
+| `Ctrl-w :` | In a terminal split: run a Vim command without leaving it |
+| `:vsp file` / `:sp file` | Open a file in a split on the right / below |
+| `Ctrl-w c` or `:q` | Close the current split. `Ctrl-w o` closes all the others |
+| `Ctrl-w =` | Make all splits the same size. `Ctrl-w _` / `Ctrl-w \|` maximise height / width |
+| `Ctrl-w <` `>` `+` `-` | Resize the split (put a count first, e.g. `10 Ctrl-w >`) |
+| `Ctrl-^` | Jump back to the previous file |
+| `:ls`, `:b name`, `,b` | List buffers, switch by (part of a) name, buffer list window |
+| `[b` `]b` | Previous / next buffer |
+| `gt` `gT`, `:tabnew` | Next / previous tab, new tab |
+| `Ctrl-o` / `Ctrl-i` | Jump back / forward through places you've been (works across files) |
+| `:copen` `:cclose`, `[q` `]q` | Quickfix list (`:Ack` results, `:make` errors): open / close / previous / next |
+
+## When you're stuck
+| Situation | Do |
+|---|---|
+| Something odd at the bottom, you don't know which mode you're in | `Esc` (twice is fine) |
+| A small window full of your old `:` commands opened | You hit `q:` by accident. `Ctrl-c` then `Esc`, or `:q` |
+| The status line says `recording @x` | You hit `q` + a letter. Press `q` again to stop |
+| Stuck in a terminal split | `Ctrl-w h` to leave it, or `Ctrl-w :q!` to close it |
+| You want out without saving anything | `:qa!` |
+| "E37: No write since last change" | `:w` to save first, or add `!` (`:q!`) to throw the changes away |
+| Undid too much | `Ctrl-r` redoes, `F5` shows the whole undo tree |
+| Forgot a key | `,ch` (this sheet), `:help topic`, `:map ,` lists your leader keys |
+
 ## Plugins: what each one does
 | Plugin | Does | Keys / commands |
 |---|---|---|

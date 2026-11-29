@@ -2,7 +2,7 @@
 
 Config: [`.vimrc`](.vimrc). Install: `make vim`. Plugins: vim-plug (`:PlugInstall`, `:PlugUpdate`, `:PlugClean`, `:PlugStatus`).
 
-**Open this cheatsheet from Vim: `:Cheat` or `,ch`.**
+**Open this cheatsheet from Vim: `:Cheat` or `,ch` (rendered; `j`/`k` scroll, `q` closes). `:Cheat!` opens the raw Markdown.**
 
 **Leader is `,`.** `\` is not mapped as leader. `Ctrl-\` reveals the current file in NERDTree.
 

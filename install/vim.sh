@@ -16,6 +16,9 @@ if ! ctags --version 2>/dev/null | grep -q "Universal Ctags"; then
   else echo "install universal-ctags for Tagbar (F8)"; fi
 fi
 
+# glow renders the :Cheat cheatsheet
+if ! command -v glow >/dev/null && command -v brew >/dev/null; then brew install glow; fi
+
 mkdir -p "$HOME/.vim/autoload"
 cp "$DOTFILES/vim/autoload/plug.vim" "$HOME/.vim/autoload/plug.vim"
 

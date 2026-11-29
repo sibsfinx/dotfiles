@@ -1,4 +1,4 @@
-.PHONY: run-all dev brew vim nvim
+.PHONY: run-all dev brew vim nvim test test-vim test-nvim
 
 .DEFAULT_GOAL := run-all
 
@@ -19,3 +19,13 @@ vim:
 
 nvim:
 	./install/nvim.sh
+
+# editor config tests (throwaway home in tests/.home; first nvim run installs language servers)
+test:
+	./tests/run.sh all
+
+test-vim:
+	./tests/run.sh vim
+
+test-nvim:
+	./tests/run.sh nvim

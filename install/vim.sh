@@ -22,5 +22,5 @@ if ! command -v glow >/dev/null && command -v brew >/dev/null; then brew install
 mkdir -p "$HOME/.vim/autoload"
 cp "$DOTFILES/vim/autoload/plug.vim" "$HOME/.vim/autoload/plug.vim"
 
-vim -E -s -u "$HOME/.vimrc" +PlugInstall +qall || true
+vim -u "$HOME/.vimrc" -c 'PlugInstall --sync' -c 'qa!' || true
 echo "vim config installed"
